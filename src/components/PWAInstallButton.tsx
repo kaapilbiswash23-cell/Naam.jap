@@ -16,7 +16,14 @@ export const PWAInstallButton: React.FC = () => {
     }
   }, []);
 
-  if (isInstalled) {
+  const isCapacitorNative =
+    typeof window !== 'undefined' &&
+    Boolean(
+      (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor
+        ?.isNativePlatform?.()
+    );
+
+  if (isInstalled || isCapacitorNative) {
     return null;
   }
 

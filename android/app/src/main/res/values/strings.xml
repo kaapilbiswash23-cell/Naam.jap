@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">JapMala</string>
+    <string name="title_activity_main">JapMala</string>
+    <string name="package_name">com.japmala.naamjap</string>
+    <string name="custom_url_scheme">com.japmala.naamjap</string>
+</resources>

@@ -1,0 +1,8 @@
+{
+  "appId": "com.japmala.naamjap",
+  "appName": "JapMala",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}

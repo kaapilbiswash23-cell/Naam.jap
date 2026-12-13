@@ -41,6 +41,11 @@ import {
   toDateKey,
 } from './utils/storage';
 
+const CREATOR_INFO = Object.freeze({
+  name: 'Kapil Bishwas',
+  whatsapp: '9823191069',
+});
+
 export default function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('practice');
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings());
@@ -424,6 +429,17 @@ export default function App() {
           />
         )}
       </main>
+
+      <footer className="border-t border-stone-200/80 dark:border-stone-800/80 pb-24 md:pb-8 pt-5 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+          <span>
+            Developer &amp; Creator: <strong className="font-medium text-stone-700 dark:text-stone-200">{CREATOR_INFO.name}</strong>
+          </span>
+          <span className="font-mono-num">
+            WhatsApp: <strong className="font-medium text-stone-700 dark:text-stone-200">{CREATOR_INFO.whatsapp}</strong>
+          </span>
+        </div>
+      </footer>
 
       <MobileBottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
 

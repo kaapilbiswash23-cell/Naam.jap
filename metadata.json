@@ -1,0 +1,6 @@
+{
+  "name": "JapMala",
+  "description": "Sacred music player, 108-bead Naam Jap counter, and daily meditation streak tracker.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

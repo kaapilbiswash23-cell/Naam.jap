@@ -23,6 +23,7 @@ import {
 } from '../types/sadhana';
 import { formatDuration } from '../utils/storage';
 import { audioEngine } from '../utils/audioEngine';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface MalaPracticeProps {
   draft: DraftSession;
@@ -187,6 +188,7 @@ export const MalaPractice: React.FC<MalaPracticeProps> = ({
         </div>
 
         <div className="flex items-center gap-2">
+          <PWAInstallButton />
           <button
             type="button"
             onClick={() =>

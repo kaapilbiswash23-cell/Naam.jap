@@ -11,6 +11,7 @@ import { ProgressAnalytics } from './components/ProgressAnalytics';
 import { SaveSessionModal } from './components/SaveSessionModal';
 import { SessionJournal } from './components/SessionJournal';
 import { TopBar } from './components/TopBar';
+import { OfflineIndicator } from './components/PWAInstallButton';
 import {
   AppSettings,
   AppTab,
@@ -434,6 +435,8 @@ export default function App() {
         onClose={() => setSaveModalOpen(false)}
         onConfirmSave={handleConfirmSaveSession}
       />
+
+      <OfflineIndicator />
 
       {toastMessage && (
         <div

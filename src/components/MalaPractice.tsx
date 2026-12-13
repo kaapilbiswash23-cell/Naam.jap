@@ -53,7 +53,7 @@ interface MalaPracticeProps {
 }
 
 const TOTAL_BEADS = 108;
-const COVER_IMAGE_URL = '/src/assets/images/meditation_sanctuary_cover_1796574314888.jpg';
+const COVER_IMAGE_URL = `${import.meta.env.BASE_URL}src/assets/images/meditation_sanctuary_cover_1796574314888.jpg`;
 
 export const MalaPractice: React.FC<MalaPracticeProps> = ({
   draft,

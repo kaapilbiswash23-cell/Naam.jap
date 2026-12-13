@@ -9,7 +9,7 @@ interface ProgressAnalyticsProps {
   onGoToPractice: () => void;
 }
 
-const DAWN_BANNER_URL = '/src/assets/images/sacred_dawn_sanctuary_1796574314874.jpg';
+const DAWN_BANNER_URL = `${import.meta.env.BASE_URL}src/assets/images/sacred_dawn_sanctuary_1796574314874.jpg`;
 
 export const ProgressAnalytics: React.FC<ProgressAnalyticsProps> = ({
   stats,

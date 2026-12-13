@@ -1,10 +1,20 @@
-import React, { useState } from 'react';
-import { Download, WifiOff, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Check, Copy, Download, ExternalLink, WifiOff, X } from 'lucide-react';
 import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
 
 export const PWAInstallButton: React.FC = () => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [inIframe, setInIframe] = useState(false);
+
+  useEffect(() => {
+    try {
+      setInIframe(window.self !== window.top);
+    } catch {
+      setInIframe(true);
+    }
+  }, []);
 
   if (isInstalled) {
     return null;
@@ -17,6 +27,18 @@ export const PWAInstallButton: React.FC = () => {
     }
     setShowGuide(true);
   };
+
+  const handleCopyUrl = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const currentUrl = typeof window !== 'undefined' ? window.location.href : '/';
 
   return (
     <>
@@ -36,7 +58,7 @@ export const PWAInstallButton: React.FC = () => {
           aria-labelledby="pwa-install-guide-title"
           className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 backdrop-blur-xs p-0 sm:p-4"
         >
-          <div className="w-full sm:max-w-sm rounded-t-3xl sm:rounded-2xl bg-white dark:bg-[#17191C] border border-stone-200 dark:border-stone-800 p-6 shadow-xl">
+          <div className="w-full sm:max-w-md rounded-t-3xl sm:rounded-2xl bg-white dark:bg-[#17191C] border border-stone-200 dark:border-stone-800 p-6 shadow-xl">
             <div className="flex items-center justify-between gap-4">
               <h3
                 id="pwa-install-guide-title"
@@ -54,21 +76,53 @@ export const PWAInstallButton: React.FC = () => {
               </button>
             </div>
 
+            {inIframe && (
+              <div className="mt-3 p-3.5 rounded-xl border border-amber-500/30 bg-amber-50/70 dark:bg-amber-950/20 text-xs text-stone-700 dark:text-stone-200 leading-relaxed">
+                Browsers block app installation inside an embedded preview frame. Open JapMala in its own browser tab first, then tap <strong>Install App</strong> or use your browser&apos;s install menu.
+              </div>
+            )}
+
+            {inIframe && (
+              <div className="mt-4 flex flex-col sm:flex-row gap-2">
+                <a
+                  href={currentUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-stone-950 text-xs sm:text-sm font-medium flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Open in New Tab</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyUrl()}
+                  className="min-h-[44px] px-4 py-2 rounded-xl border border-stone-200 dark:border-stone-700 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                >
+                  {copied ? <Check className="w-4 h-4 text-amber-600" /> : <Copy className="w-4 h-4" />}
+                  <span>{copied ? 'Copied' : 'Copy Link'}</span>
+                </button>
+              </div>
+            )}
+
             {isIOS ? (
-              <div className="mt-3 space-y-2 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-                <p>Install JapMala directly to your iPhone or iPad Home Screen for offline use:</p>
-                <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm">
-                  <li>Open this page directly in Safari (not inside an embedded frame).</li>
+              <div className="mt-4 space-y-2 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                <p className="font-medium text-stone-900 dark:text-stone-100 text-xs">
+                  On iPhone / iPad (Safari):
+                </p>
+                <ol className="list-decimal pl-5 space-y-1.5 text-xs">
+                  <li>Open the link in Safari using <strong>Open in New Tab</strong> above.</li>
                   <li>Tap the <strong>Share</strong> icon in Safari&apos;s toolbar.</li>
                   <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
                 </ol>
               </div>
             ) : (
-              <div className="mt-3 space-y-2 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
-                <p>Install JapMala as a standalone offline app on Android, Windows, or macOS:</p>
-                <ol className="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm">
-                  <li>Open the app URL directly in Chrome, Edge, or Brave (outside an iframe preview).</li>
-                  <li>Click the <strong>Install</strong> icon in the address bar or browser menu (<strong>Add to Home Screen</strong> / <strong>Install JapMala</strong>).</li>
+              <div className="mt-4 space-y-2 text-sm text-stone-600 dark:text-stone-300 leading-relaxed">
+                <p className="font-medium text-stone-900 dark:text-stone-100 text-xs">
+                  On Android, Windows, or macOS (Chrome / Edge):
+                </p>
+                <ol className="list-decimal pl-5 space-y-1.5 text-xs">
+                  <li>Open the app in its own browser tab using <strong>Open in New Tab</strong> above.</li>
+                  <li>Click <strong>Install App</strong> inside the top bar, or choose <strong>Install JapMala</strong> / <strong>Add to Home screen</strong> from the browser menu.</li>
                 </ol>
               </div>
             )}
@@ -78,7 +132,7 @@ export const PWAInstallButton: React.FC = () => {
               onClick={() => setShowGuide(false)}
               className="mt-5 w-full min-h-[44px] rounded-xl bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-900 text-sm font-medium hover:bg-stone-800 dark:hover:bg-stone-200 transition-colors"
             >
-              Got it
+              Close
             </button>
           </div>
         </div>
